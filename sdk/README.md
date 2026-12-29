@@ -3,13 +3,13 @@
 TypeScript SDK for **evm-layer**, an OP Stack optimistic rollup settling to
 Ethereum Sepolia. Testnet phase only: no mainnet, no real funds.
 
-Status: **scaffold (Day 1 of the 30-day build, started 2026-12-29).**
+Status: **early scaffold.**
 What exists today is configuration types and validation in `src/index.ts`.
-Deposit, withdrawal and status helpers are planned for Days 13–17 and do
+Deposit, withdrawal and status helpers are planned for Phase 4 and do
 not exist yet. Nothing in this package contains a deployed contract
 address, because nothing is deployed yet.
 
-## Scope for Days 13–17
+## Scope for Phase 4
 
 1. **Deposits (L1 → L2)**
    - Build and send a deposit transaction to the L1 portal contract on Sepolia.
@@ -60,7 +60,7 @@ const config = validateConfig({
 });
 ```
 
-Planned API (Days 13–17, **not implemented yet** — shown so the shape can
+Planned API (Phase 4, **not implemented yet** — shown so the shape can
 be reviewed before it is built):
 
 ```ts
@@ -84,5 +84,5 @@ const lookup = await client.getTransferStatus(txHash);
 
 No external dependencies. `package.json` exposes a single `check` script
 (`node --check src/index.ts`); there is no build step or test suite yet.
-Tests land with the Days 13–17 implementation, against a local devnet
+Tests land with the Phase 4 implementation, against a local devnet
 first and Sepolia second.
