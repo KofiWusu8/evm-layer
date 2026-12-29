@@ -1,0 +1,1 @@
+{"description":"TypeScript SDK for the evm-layer OP Stack Layer 2 settling to Ethereum Sepolia (testnet phase).","engines":{"node":">=22.18"},"exports":{".":"./src/index.ts"},"files":["src","README.md"],"license":"MIT","main":"src/index.ts","name":"@evm-layer/sdk","scripts":{"check":"node --check src/index.ts"},"type":"module","types":"src/index.ts","version":"0.1.0"}
