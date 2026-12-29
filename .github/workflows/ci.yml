@@ -1,0 +1,78 @@
+name: CI
+
+# Day 1 CI is intentionally small and honest about what it checks:
+#   1. config/chain.json exists and is valid JSON.
+#   2. No obvious secret material (private-key markers, raw 64-hex
+#      private keys assigned in config/code) is present in tracked files.
+# Contract, node, SDK and UI test jobs will be added as that code lands.
+# A green run today does NOT mean contracts are tested or audited.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-config:
+    name: Validate chain config
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: config/chain.json is valid JSON
+        run: |
+          if [ ! -f config/chain.json ]; then
+            echo "::error::config/chain.json is missing"
+            exit 1
+          fi
+          python3 -c "import json, sys; json.load(open('config/chain.json')); print('config/chain.json: valid JSON')"
+
+  secret-scan:
+    name: Obvious secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Simple grep guardrail, not a substitute for a real secret scanner
+      # (e.g. gitleaks / GitHub secret scanning) or for keeping keys out of
+      # the repo in the first place. This workflow file is excluded because
+      # it contains the marker patterns themselves.
+      - name: Fail on private-key markers in tracked files
+        run: |
+          set -u
+          pattern='BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY|(private[_-]?key|mnemonic|seed[_-]?phrase)[[:space:]]*[:=][[:space:]]*["'"'"']?(0x)?[0-9a-fA-F]{64}'
+          files=$(git ls-files | grep -v '^\.github/workflows/ci\.yml$' || true)
+          if [ -z "$files" ]; then
+            echo "No tracked files to scan yet."
+            exit 0
+          fi
+          if printf '%s\n' "$files" | xargs grep -InE "$pattern" ; then
+            echo "::error::Possible secret material found in tracked files. Remove it, rotate the credential, and use GitHub secrets / secure storage instead."
+            exit 1
+          fi
+          echo "No obvious private-key markers found in tracked files."
+
+  placeholder-tests:
+    name: Contract / SDK tests (placeholder)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Placeholder only. Replace this job with real test commands as each
+      # component lands, for example:
+      #   - contracts: forge test / hardhat test
+      #   - sdk:       npm test (in sdk/)
+      #   - node:      config/genesis validation against the devnet
+      # Until then this job checks nothing about contract or SDK behaviour
+      # and must not be read as a passing test suite.
+      - name: Note
+        run: |
+          echo "No contract/SDK test suite is wired into CI yet."
+          echo "Add real test jobs here as contracts/, sdk/ and node/ code lands."
