@@ -1,6 +1,6 @@
 # evm-layer apps: bridge UI and status dashboard
 
-Specification for Days 18–22 of the 30-day build (started 2026-12-29).
+Specification for Phase 5 of the roadmap.
 **Nothing here is built yet, and there is no live network to show data
 from.** This document defines the screens, states and error handling so
 the frontend can be built against the SDK (`../sdk`) once deposits and
@@ -122,10 +122,10 @@ with Sepolia?"
 - **Stale data:** every metric carries its read time; anything older than
   its polling interval is visually marked stale.
 - **Sequencer stalled / batcher behind:** status turns amber, then red,
-  on thresholds defined alongside the monitoring work (Days 23–26), with
+  on thresholds defined alongside the monitoring work (Phase 6), with
   the threshold shown next to the status so the judgement is auditable.
 
-## Build order (Days 18–22)
+## Build order (Phase 5)
 
 1. App shell, wallet connection, network switching, read-only balances.
 2. Deposit flow against the SDK on Sepolia, with transfer detail page.
