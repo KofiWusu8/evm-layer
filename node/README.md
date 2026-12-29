@@ -23,14 +23,14 @@ A read-only replica node is just `op-node` plus `op-geth` without the
 sequencer role: it derives the chain from L1 batch data and can verify the
 sequencer's blocks independently.
 
-## Local devnet plan, Days 1-12
+## Local devnet plan, Phases 1-3
 
 The goal of the first twelve days is a local devnet first, then the same
 components pointed at Sepolia. Local comes first so genesis, configuration,
 and deposit/withdrawal flows can be exercised without spending testnet ETH
 or waiting on L1 block times.
 
-### Days 1-3: repository and parameters
+### Phase 1: repository and parameters
 
 - Pin the OP Stack release version and record it in the deployment notes.
   **Planned:** choose the latest stable release at build time; no version is
@@ -42,7 +42,7 @@ or waiting on L1 block times.
   a secrets manager. Only the public addresses go into configuration.
 - Stand up CI that builds the components and runs the test suites.
 
-### Days 4-7: local devnet
+### Phase 2: local devnet
 
 - **Planned:** bring up a local L1 (a local Ethereum devnet) and deploy the
   OP Stack L1 contracts to it using the upstream deployment tooling for the
@@ -58,7 +58,7 @@ or waiting on L1 block times.
   prove and finalise can both be tested end to end. The shortened value is
   for local testing only and will not be the Sepolia value.
 
-### Days 8-12: Sepolia deployment
+### Phase 3: Sepolia deployment
 
 - Fund the deployer, batcher, and proposer addresses with Sepolia ETH from a
   public faucet. Amounts and faucet choice are TBD; batcher and proposer
