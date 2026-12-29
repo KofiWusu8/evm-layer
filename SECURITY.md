@@ -3,7 +3,7 @@
 ## Testnet only
 
 This project is an OP Stack optimistic rollup settling to Ethereum
-**Sepolia testnet**. During the 30-day build (starting 2026-12-29) and
+**Sepolia testnet**. During the testnet phase and
 until further notice:
 
 - Nothing in this repository is deployed to Ethereum mainnet.
@@ -15,7 +15,7 @@ until further notice:
 
 ## Mainnet gate
 
-A mainnet deployment is out of scope for month one. It may only be
+A mainnet deployment is out of scope for the testnet phase. It may only be
 considered after all of the following, in order:
 
 1. The public testnet has run reliably with monitoring, alerting and
@@ -55,8 +55,8 @@ If you find a security issue in this project:
   at risk to demonstrate an issue; Sepolia testnet reproduction is enough.
 
 There is no bug bounty at this stage, and no response-time guarantee
-during the 30-day build, but reports are welcome and will be acknowledged
-in the daily build log once fixed or assessed.
+during the testnet phase, but reports are welcome and will be acknowledged
+in the development log once fixed or assessed.
 
 ## Supported versions
 
