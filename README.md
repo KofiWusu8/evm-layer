@@ -33,7 +33,7 @@ docs/       architecture, roadmap and development log
 
 ## Roadmap
 
-See [docs/roadmap-30-days.md](docs/roadmap-30-days.md) for the development roadmap and [docs/daily-log.md](docs/daily-log.md) for progress updates.
+See [docs/roadmap.md](docs/roadmap.md) for the development roadmap and [docs/development-log.md](docs/development-log.md) for progress updates.
 
 ## Engineering
 
