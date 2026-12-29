@@ -1,6 +1,6 @@
 name: CI
 
-# Day 1 CI is intentionally small and honest about what it checks:
+# CI is intentionally small and honest about what it checks:
 #   1. config/chain.json exists and is valid JSON.
 #   2. No obvious secret material (private-key markers, raw 64-hex
 #      private keys assigned in config/code) is present in tracked files.
