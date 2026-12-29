@@ -147,6 +147,6 @@ As of the project start (2026-12-29), none of the following exists:
 - No security audit and no mainnet plan. Mainnet would require a separate
   decision, a security review, and production key management.
 
-The 30-day build order is tracked in the repository README and daily log.
+The development roadmap and progress log are tracked in this repository.
 This document will be updated as components are actually deployed, with
 verified addresses and versions replacing the descriptions above.
