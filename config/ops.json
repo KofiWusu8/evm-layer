@@ -1,0 +1,69 @@
+{
+  "alerts": {
+    "notes": [
+      "Unsafe head: no new L2 block for 60 seconds is 30 missed blocks at the 2 second block time, long enough to rule out jitter and short enough to page while the outage is young.",
+      "Safe head: alert at 4500 seconds of lag, which is the 3600 second maximum channel duration plus a 900 second (25 percent) margin for L1 inclusion, so the alert fires only when batching is later than the configured cadence allows.",
+      "Proposals: alert when no new dispute game appears within 2 times the proposal interval, that is 2 x 1800 L2 blocks x 2 seconds = 7200 seconds. A chain can look healthy while withdrawals silently stall, so this alert is separate from block production."
+    ],
+    "proposalGapAlertSeconds": 7200,
+    "proposalGapMultiplier": 2,
+    "safeHeadLagAlertSeconds": 4500,
+    "unsafeHeadStallSeconds": 60
+  },
+  "batcher": {
+    "maxChannelDurationL1Blocks": 300,
+    "notes": [
+      "Deliberate choice, not the upstream default of 0 (disabled). At roughly 12 seconds per L1 block, 300 L1 blocks caps the wait for a channel to be posted at about 3600 seconds (1 hour).",
+      "Chosen for demonstrable testnet finality over posting cost: 300 is far inside the 1800 L1 block (about 6 hour) policy target and the 3600 L1 block (about 12 hour) sequencing window, so the safe head advances on a timescale bridges and testers can observe, and a missed window cannot silently become a 12 hour reorg.",
+      "Posting more often than the cost-optimal cadence costs more in L1 fees; that trade is accepted while volume is low and is revisited with real volume data before any production phase."
+    ],
+    "throttling": {
+      "enabled": true,
+      "lowerThresholdBytes": 3200000,
+      "notes": [
+        "Sequencer throttling stays enabled so a data-availability backlog caps per-transaction and per-block DA size instead of growing unbounded. Thresholds record the upstream defaults of 3.2 MB (lower) and 12.8 MB (upper) in decimal bytes; confirm the exact byte values against the pinned op-batcher release before deployment.",
+        "Throttling requires the miner RPC namespace on the sequencer op-reth only, never on public RPC, and the batcher must follow the active sequencer so it throttles the right client."
+      ],
+      "upperThresholdBytes": 12800000
+    }
+  },
+  "gasMarketPosture": {
+    "eip1559Elasticity": 6,
+    "l1FeeScalars": {
+      "baseFeeScalar": {
+        "requirement": "non-zero",
+        "value": null
+      },
+      "blobBaseFeeScalar": {
+        "requirement": "non-zero",
+        "value": null
+      }
+    },
+    "notes": [
+      "Elasticity must stay above 1 so the EIP-1559 base fee can actually rise under congestion; 6 is the planned target, to be confirmed at genesis generation.",
+      "Both L1 fee scalars must be non-zero so users see L1 data-availability prices and congestion prices itself instead of backing up the batcher queue. Exact scalar values are null here on purpose: they are set and confirmed at genesis generation, and deploying with zero scalars is a configuration error, not a default to accept."
+    ]
+  },
+  "notes": [
+    "Operator configuration choices for the Sepolia testnet phase, recorded before deployment so dangerous defaults are caught in review rather than discovered in an incident. Nothing here is deployed yet and no contract addresses exist for this chain until deployment is verified on Sepolia.",
+    "Re-check every value against the pinned component releases in config/versions.json before deployment; if a value changes, update this file and the validator together and record why.",
+    "No private keys, seed phrases, or RPC credentials in this file or anywhere in the repository."
+  ],
+  "opNode": {
+    "notes": [
+      "Both verifier and sequencer wait for 4 L1 confirmations instead of deriving from the L1 head (the default of 0), so a routine L1 reorg does not rewind the safe head. The cost is roughly 48 seconds of safe-head lag, accepted for stability."
+    ],
+    "sequencerL1Confs": 4,
+    "verifierL1Confs": 4
+  },
+  "proposer": {
+    "allowNonFinalized": false,
+    "notes": [
+      "Proposal interval of 1800 L2 blocks is about 3600 seconds (1 hour) at the 2 second block time, far inside the 43200 L2 block (24 hour) policy cap, so output roots land on a timescale withdrawal testing can use.",
+      "Finalized state only: proposing non-finalized state risks an invalid claim with dispute-game penalties if that state reorgs away. If non-finalized proposals are ever used to speed up test cycles, that must be a documented, temporary change to this file, never a silent flag."
+    ],
+    "proposalIntervalL2Blocks": 1800
+  },
+  "recordedAt": "2027-01-01",
+  "status": "planned, not deployed"
+}
