@@ -1,1 +1,53 @@
-ewogICJidW5kbGUiOiAiT1AgU3RhY2sgVXBncmFkZSAyMiAoTGFnb29uKSBtYXRjaGVkIGJ1bmRsZSIsCiAgImNvbXBvbmVudHMiOiB7CiAgICAib3BCYXRjaGVyIjogewogICAgICAic291cmNlIjogImh0dHBzOi8vZG9jcy5vcHRpbWlzbS5pby9yZWxlYXNlcy9vcC1iYXRjaGVyIiwKICAgICAgInZlcnNpb24iOiAidjEuMTkuMSIKICAgIH0sCiAgICAib3BDaGFsbGVuZ2VyIjogewogICAgICAic291cmNlIjogImh0dHBzOi8vZG9jcy5vcHRpbWlzbS5pby9yZWxlYXNlcy9vcC1jaGFsbGVuZ2VyIiwKICAgICAgInZlcnNpb24iOiAidjEuMTMuMCIKICAgIH0sCiAgICAib3BDb250cmFjdHMiOiB7CiAgICAgICJzb3VyY2UiOiAiaHR0cHM6Ly9kb2NzLm9wdGltaXNtLmlvL3JlbGVhc2VzL29wLWNvbnRyYWN0cyIsCiAgICAgICJ2ZXJzaW9uIjogInYxMC4wLjAiCiAgICB9LAogICAgIm9wRGVwbG95ZXIiOiB7CiAgICAgICJzb3VyY2UiOiAiaHR0cHM6Ly9kb2NzLm9wdGltaXNtLmlvL3JlbGVhc2VzL29wLWRlcGxveWVyIiwKICAgICAgInZlcnNpb24iOiAidjAuMTAuMSIKICAgIH0sCiAgICAib3BEaXNwdXRlTW9uIjogewogICAgICAic291cmNlIjogImh0dHBzOi8vZG9jcy5vcHRpbWlzbS5pby9ub3RpY2VzL3VwZ3JhZGUtMjIiLAogICAgICAidmVyc2lvbiI6ICJ2MS43LjAiCiAgICB9LAogICAgIm9wTm9kZSI6IHsKICAgICAgInNvdXJjZSI6ICJodHRwczovL2RvY3Mub3B0aW1pc20uaW8vcmVsZWFzZXMvb3Atbm9kZSIsCiAgICAgICJ2ZXJzaW9uIjogInYxLjIyLjAiCiAgICB9LAogICAgIm9wUHJvcG9zZXIiOiB7CiAgICAgICJzb3VyY2UiOiAiaHR0cHM6Ly9kb2NzLm9wdGltaXNtLmlvL3JlbGVhc2VzL29wLXByb3Bvc2VyIiwKICAgICAgInZlcnNpb24iOiAidjEuMTguMCIKICAgIH0sCiAgICAib3BSZXRoIjogewogICAgICAic291cmNlIjogImh0dHBzOi8vZG9jcy5vcHRpbWlzbS5pby9yZWxlYXNlcy9vcC1yZXRoIiwKICAgICAgInZlcnNpb24iOiAidjIuMTIuMCIKICAgIH0KICB9LAogICJub3RlcyI6IFsKICAgICJQaW5uZWQgdmVyc2lvbnMgb25seTogbm90aGluZyBpbiB0aGlzIGJ1bmRsZSBoYXMgYmVlbiBkZXBsb3llZCBmb3IgRVZNIExheWVyIHlldCwgYW5kIG5vIGNvbnRyYWN0IGFkZHJlc3NlcyBmb3IgdGhpcyBjaGFpbiBleGlzdCB1bnRpbCBkZXBsb3ltZW50IGlzIHZlcmlmaWVkIG9uIFNlcG9saWEuIiwKICAgICJvcC1kZXBsb3llciB2MC4xMC4xIGlzIHRoZSBkZXBsb3llciByZWxlYXNlIGZvciBvcC1jb250cmFjdHMgdjEwLjAuMCAoVXBncmFkZSAyMik7IGRvIG5vdCBtaXggZGVwbG95ZXIgYW5kIGNvbnRyYWN0cyB0YWdzLiIsCiAgICAiVGhlIFNlcG9saWEgT1BDTSBhZGRyZXNzIGFib3ZlIGlzIHRoZSBjYW5vbmljYWwgT1BDb250cmFjdHNNYW5hZ2VyIGZvciBvcC1jb250cmFjdHMgdjEwLjAuMCBvbiBTZXBvbGlhLCBhcyBwdWJsaXNoZWQgaW4gdGhlIFVwZ3JhZGUgMjIgZ292ZXJuYW5jZSBwcm9wb3NhbC4gSXQgaXMgdXBzdHJlYW0gaW5mcmFzdHJ1Y3R1cmUsIG5vdCBhbiBFVk0gTGF5ZXIgZGVwbG95bWVudC4iLAogICAgIkxhdW5jaCBpcyBwZXJtaXNzaW9uZWQ6IFNVUEVSX1BFUk1JU1NJT05FRCBkaXNwdXRlIGdhbWVzIChnYW1lIHR5cGUgNSkgd2l0aCBhIHByaXZpbGVnZWQgcHJvcG9zZXIuIFNVUEVSX0NBTk5PTl9LT05BIChnYW1lIHR5cGUgOSkgYW5kIG9wLWNoYWxsZW5nZXIgY29tZSBsYXRlciwgb25seSB3aGVuIGNoYWxsZW5nZXIgb3BlcmF0aW9uIGFuZCBkaXNwdXRlIG1vbml0b3JpbmcgYXJlIGluIHBsYWNlLiBUaGUgWksgZGlzcHV0ZSBnYW1lIHNoaXBwZWQgaW4gb3AtY29udHJhY3RzIHYxMC4wLjAgaXMgaW5lcnQgYW5kIG5vdCBwbGFubmVkLiIsCiAgICAiSW50ZXJvcCBpcyBub3QgZW5hYmxlZCBhdCBnZW5lc2lzOiBFVk0gTGF5ZXIgaXMgbm90IHBhcnQgb2YgYW4gaW50ZXJvcCBkZXBlbmRlbmN5IHNldCwgc28gbm8gc2hhcmVkIGRpc3B1dGUgY29udHJhY3RzLCBFVEhMb2NrYm94IHNoYXJpbmcsIG9yIHN1cGVybm9kZSBhdCBsYXVuY2guIExhZ29vbiBhY3RpdmF0aW9uIHRpbWluZyBpcyBhIGRlbGliZXJhdGUgbGF0ZXIgZGVjaXNpb24uIiwKICAgICJCYXRjaGVyIGRhdGEgYXZhaWxhYmlsaXR5IHN0YXJ0cyBhcyBhdXRvIChjYWxsZGF0YSBvciBibG9icyBjaG9zZW4gYnkgTDEgZ2FzIHByaWNlKSwgd2l0aCBjYWxsZGF0YSBhY2NlcHRhYmxlIGZpcnN0IGF0IGxvdyB2b2x1bWU7IGJsb2JzIGFyZSByZXZpc2l0ZWQgd2hlbiBjaGFubmVsIHZvbHVtZSBqdXN0aWZpZXMgZnVsbC1ibG9iIHB1cmNoYXNlcy4gQWx0LURBIGlzIGJldGEgYW5kIG5vbi1zdGFuZGFyZCwgYW5kIGlzIG5vdCBwbGFubmVkLiIsCiAgICAib3AtcmV0aCBpcyB0aGUgZXhlY3V0aW9uIGNsaWVudDsgb3AtZ2V0aCByZWFjaGVkIGVuZCBvZiBzdXBwb3J0IG9uIDIwMjYtMDUtMzEgYW5kIGRvZXMgbm90IHN1cHBvcnQgdGhlIEthcnN0IGhhcmRmb3JrLiIsCiAgICAiUmUtY2hlY2sgZXZlcnkgcGlubmVkIHZlcnNpb24gYWdhaW5zdCB0aGUgc291cmNlIGxpbmtzIGJlZm9yZSBkZXBsb3ltZW50OyBpZiBhIG5ld2VyIHN0YWJsZSByZWxlYXNlIHN1cGVyc2VkZXMgYSBwaW4sIHVwZGF0ZSB0aGlzIGZpbGUgYW5kIHJlY29yZCB3aHkuIgogIF0sCiAgInBpbm5lZEF0IjogIjIwMjYtMTItMzEiLAogICJzZXBvbGlhT3BjbSI6IHsKICAgICJhZGRyZXNzIjogIjB4OTFDMTY3QzdBZkJkMEQwQUNjMEFBN2U0NTI1ZTkwQjVDQ2NiNzZBNyIsCiAgICAic291cmNlIjogImh0dHBzOi8vZ292Lm9wdGltaXNtLmlvL3QvdXBncmFkZS0yMi1sYWdvb24taW50ZXJvcC1hbmQtemstcHJvb2ZzLzExMDEyIgogIH0sCiAgInN0YXR1cyI6ICJwaW5uZWQsIG5vdCBkZXBsb3llZCIKfQo=
+{
+  "bundle": "OP Stack Upgrade 22 (Lagoon) matched bundle",
+  "components": {
+    "opBatcher": {
+      "source": "https://docs.optimism.io/releases/op-batcher",
+      "version": "v1.19.1"
+    },
+    "opChallenger": {
+      "source": "https://docs.optimism.io/releases/op-challenger",
+      "version": "v1.13.0"
+    },
+    "opContracts": {
+      "source": "https://docs.optimism.io/releases/op-contracts",
+      "version": "v10.0.0"
+    },
+    "opDeployer": {
+      "source": "https://docs.optimism.io/releases/op-deployer",
+      "version": "v0.10.1"
+    },
+    "opDisputeMon": {
+      "source": "https://docs.optimism.io/notices/upgrade-22",
+      "version": "v1.7.0"
+    },
+    "opNode": {
+      "source": "https://docs.optimism.io/releases/op-node",
+      "version": "v1.22.0"
+    },
+    "opProposer": {
+      "source": "https://docs.optimism.io/releases/op-proposer",
+      "version": "v1.18.0"
+    },
+    "opReth": {
+      "source": "https://docs.optimism.io/releases/op-reth",
+      "version": "v2.12.0"
+    }
+  },
+  "notes": [
+    "Pinned versions only: nothing in this bundle has been deployed for EVM Layer yet, and no contract addresses for this chain exist until deployment is verified on Sepolia.",
+    "op-deployer v0.10.1 is the deployer release for op-contracts v10.0.0 (Upgrade 22); do not mix deployer and contracts tags.",
+    "The Sepolia OPCM address above is the canonical OPContractsManager for op-contracts v10.0.0 on Sepolia, as published in the Upgrade 22 governance proposal. It is upstream infrastructure, not an EVM Layer deployment.",
+    "Launch is permissioned: SUPER_PERMISSIONED dispute games (game type 5) with a privileged proposer. SUPER_CANNON_KONA (game type 9) comes later. Correction recorded 2027-01-02 after checking upstream runbooks: op-dispute-mon and op-challenger are required from launch even on a permissioned chain, op-dispute-mon to detect invalid type 5 claims and op-challenger to update the AnchorStateRegistry as type 5 games finalize. The ZK dispute game shipped in op-contracts v10.0.0 is inert and not planned.",
+    "Interop is not enabled at genesis: EVM Layer is not part of an interop dependency set, so no shared dispute contracts, ETHLockbox sharing, or supernode at launch. Lagoon activation timing is a deliberate later decision.",
+    "Batcher data availability starts as auto (calldata or blobs chosen by L1 gas price), with calldata acceptable first at low volume; blobs are revisited when channel volume justifies full-blob purchases. Alt-DA is beta and non-standard, and is not planned.",
+    "op-reth is the execution client; op-geth reached end of support on 2026-05-31 and does not support the Karst hardfork.",
+    "Re-check every pinned version against the source links before deployment; if a newer stable release supersedes a pin, update this file and record why."
+  ],
+  "pinnedAt": "2026-12-31",
+  "sepoliaOpcm": {
+    "address": "0x91C167C7AfBd0D0ACc0AA7e4525e90B5CCcb76A7",
+    "source": "https://gov.optimism.io/t/upgrade-22-lagoon-interop-and-zk-proofs/11012"
+  },
+  "status": "pinned, not deployed"
+}
