@@ -1,0 +1,216 @@
+# EVM Layer local devnet: OP Stack L2 (chain ID 233001) on a throwaway
+# local L1. This is a development scaffold for the EVM Layer product, not
+# a deployment: no Sepolia, no mainnet, no real funds, no contract
+# addresses are recorded here, and every key is generated locally into
+# the gitignored .devnet/ directory by scripts/devnet.sh.
+#
+# Status: authored 2027-01-02, NOT yet verified end to end. The build
+# environment for this scaffold has no Docker, so the first green run
+# must happen on a Docker-capable host before anyone claims the devnet
+# works. Items marked UNVERIFIED below could not be confirmed against a
+# primary source for the exact pinned versions; scripts/devnet.sh fails
+# fast before those steps unless the operator explicitly acknowledges
+# them, and each such step validates its own output before continuing.
+#
+# Image pins: OP Stack components match config/versions.json exactly
+# (Upgrade 22 bundle, pinned 2026-12-31). The registry path
+# us-docker.pkg.dev/oplabs-tools-artifacts/images/<component>:<tag> is
+# the official image naming shown in the Optimism documentation
+# tutorials (op-reth/op-node sequencer guide and op-batcher guide,
+# docs.optimism.io, checked 2027-01-02; those pages show older tags).
+# UNVERIFIED: that each exact pinned tag below resolves in the registry
+# (op-node v1.22.0, op-reth v2.12.0, op-batcher v1.19.1, op-proposer
+# v1.18.0, op-deployer v0.10.1) must be confirmed at first pull. Do not
+# substitute a floating tag if a pull fails; record the failure instead.
+# The local L1 image is Foundry (Anvil), pinned to v1.7.1, a stable
+# Foundry release; ghcr.io/foundry-rs/foundry is the official image
+# named in Foundry's own documentation (getfoundry.sh, checked
+# 2027-01-02). UNVERIFIED: Anvil v1.7.1's default hardfork and gas
+# limit against op-contracts v10.0.0 deployment transactions, and the
+# image entrypoint (overridden explicitly below).
+#
+# Ports are published on 127.0.0.1 only. The Engine API (8551) and P2P
+# (9222) are not published at all. All generated state (keys, JWT,
+# genesis, rollup config, datadirs) lives under ../../.devnet/.
+
+name: evm-layer-devnet
+
+services:
+  # Throwaway local L1. Chain ID 31337 is Anvil's conventional local ID;
+  # scripts/devnet.sh refuses to proceed against any other L1 chain ID,
+  # which is what keeps this scaffold off Sepolia and mainnet.
+  l1:
+    image: ghcr.io/foundry-rs/foundry:v1.7.1
+    entrypoint: ["anvil"]
+    command:
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8545"
+      - "--chain-id"
+      - "31337"
+    ports:
+      - "127.0.0.1:18545:8545"
+
+  # One-shot deployment tool, run by scripts/devnet.sh via
+  # `docker compose --profile tools run --rm op-deployer ...`.
+  # op-deployer images include forge and anvil (Optimism op-deployer
+  # installation docs, checked 2027-01-02), which its deploy scripts
+  # need at runtime.
+  op-deployer:
+    image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-deployer:v0.10.1
+    profiles: ["tools"]
+    volumes:
+      - ../../.devnet:/devnet
+    working_dir: /devnet
+
+  # L2 execution client. Flags follow the official sequencer tutorial
+  # (docs.optimism.io, updated 2026-12-01, written against op-reth
+  # v2.4.0). UNVERIFIED against op-reth v2.12.0: recheck every flag
+  # with `op-reth node --help` at first run. op-reth initialises its
+  # database from the genesis chain spec on first startup; there is
+  # no separate init step.
+  op-reth:
+    image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-reth:v2.12.0
+    profiles: ["l2"]
+    volumes:
+      - ../../.devnet:/devnet
+    ports:
+      - "127.0.0.1:18546:8545"
+    command:
+      - "node"
+      - "--chain=/devnet/genesis.json"
+      - "--datadir=/devnet/op-reth-data"
+      - "--http"
+      - "--http.addr=0.0.0.0"
+      - "--http.port=8545"
+      - "--http.api=admin,debug,eth,net,txpool,web3"
+      - "--authrpc.addr=0.0.0.0"
+      - "--authrpc.port=8551"
+      - "--authrpc.jwtsecret=/devnet/jwt.txt"
+      - "--rollup.disable-tx-pool-gossip"
+      - "--builder.deadline=2"
+      - "--builder.interval=100ms"
+
+  # L2 consensus client in sequencer mode. Flags follow the official
+  # sequencer tutorial (op-node v1.19.3 at time of writing).
+  # UNVERIFIED against op-node v1.22.0, in particular:
+  # - Beacon handling: no --l1.beacon is set, because a bare Anvil L1
+  #   exposes no Beacon API, and the batcher below posts calldata
+  #   only. The op-node flag reference lists --l1.beacon as optional
+  #   and documents --l1.beacon.slot-duration-override for devnets
+  #   where the beacon spec endpoint is unavailable (for example
+  #   Anvil), but whether v1.22.0 starts and derives with no beacon
+  #   endpoint at all is UNVERIFIED. If it refuses, that is a
+  #   first-run finding to record, not a flag to guess.
+  # - P2P advertise settings are omitted for this single-node local
+  #   setup; the tutorial sets an advertise IP for a public sequencer.
+  # The sequencer key is a throwaway devnet key injected by
+  # scripts/devnet.sh; it is empty unless the script set it, in which
+  # case op-node must not be started directly.
+  op-node:
+    image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-node:v1.22.0
+    profiles: ["l2"]
+    depends_on:
+      - l1
+      - op-reth
+    volumes:
+      - ../../.devnet:/devnet
+    ports:
+      - "127.0.0.1:18547:8547"
+    command:
+      - "op-node"
+      - "--l1=http://l1:8545"
+      - "--l2=http://op-reth:8551"
+      - "--l2.jwt-secret=/devnet/jwt.txt"
+      - "--l2.enginekind=reth"
+      - "--rollup.config=/devnet/rollup.json"
+      - "--sequencer.enabled=true"
+      - "--sequencer.stopped=false"
+      - "--sequencer.l1-confs=4"
+      - "--verifier.l1-confs=4"
+      - "--p2p.listen.ip=0.0.0.0"
+      - "--p2p.listen.tcp=9222"
+      - "--p2p.listen.udp=9222"
+      - "--p2p.sequencer.key=${DEVNET_SEQUENCER_KEY:-}"
+      - "--rpc.addr=0.0.0.0"
+      - "--rpc.port=8547"
+      - "--rpc.enable-admin"
+      - "--log.level=info"
+      - "--log.format=json"
+
+  # Batch submitter, calldata only: a local Anvil L1 has no blob
+  # market or Beacon API, so blobs are not an option here. Calldata is
+  # a supported --data-availability-type value (batcher configuration
+  # reference, docs.optimism.io, checked 2027-01-02); the Sepolia
+  # phase plans auto instead, see config/versions.json. Environment
+  # variable names follow the official batcher tutorial (updated
+  # 2026-07-20, op-batcher v1.16.11). UNVERIFIED against op-batcher
+  # v1.19.1. Max channel duration 1 L1 block is a local-devnet choice
+  # so batches land quickly; the Sepolia operator choice is 300, see
+  # config/ops.json. The batch inbox address is read by
+  # scripts/devnet.sh from the generated rollup config, never typed
+  # in here.
+  op-batcher:
+    image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-batcher:v1.19.1
+    profiles: ["full"]
+    depends_on:
+      - l1
+      - op-reth
+      - op-node
+    ports:
+      - "127.0.0.1:18548:8548"
+    environment:
+      OP_BATCHER_L1_RPC_URL: "http://l1:8545"
+      OP_BATCHER_PRIVATE_KEY: "${DEVNET_BATCHER_KEY:-}"
+      OP_BATCHER_L2_ETH_RPC: "http://op-reth:8545"
+      OP_BATCHER_ROLLUP_RPC: "http://op-node:8547"
+      OP_BATCHER_BATCH_INBOX_ADDR: "${DEVNET_BATCH_INBOX_ADDR:-}"
+      OP_BATCHER_POLL_INTERVAL: "1s"
+      OP_BATCHER_NUM_CONFIRMATIONS: "1"
+      OP_BATCHER_MAX_CHANNEL_DURATION: "1"
+      OP_BATCHER_DATA_AVAILABILITY_TYPE: "calldata"
+      OP_BATCHER_RPC_PORT: "8548"
+    command:
+      - "op-batcher"
+      - "--rpc.addr=0.0.0.0"
+      - "--rpc.enable-admin"
+      - "--resubmission-timeout=30s"
+      - "--log.level=info"
+      - "--log.format=json"
+
+  # Output proposer for permissioned SUPER_PERMISSIONED dispute games
+  # (game type 5), the recorded launch model in config/versions.json.
+  # Current proposer configuration documentation uses
+  # OP_PROPOSER_SUPERROOT_RPCS with OP_PROPOSER_GAME_TYPE=5 for a
+  # permissioned chain (docs.optimism.io, checked 2027-01-02).
+  # UNVERIFIED against op-proposer v1.18.0: the private-key and
+  # allow-non-finalized environment variable names, whether the
+  # single-chain super-root RPC is this op-node endpoint, and the
+  # proposal interval format. The 30s interval and non-finalized
+  # proposals are local-devnet choices only so a game appears during
+  # a smoke test; the Sepolia operator choices are 1800 L2 blocks
+  # and finalized-only, see config/ops.json. The DisputeGameFactory
+  # address is read by scripts/devnet.sh from the deployment state,
+  # never typed in here.
+  op-proposer:
+    image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-proposer:v1.18.0
+    profiles: ["full"]
+    depends_on:
+      - l1
+      - op-node
+    ports:
+      - "127.0.0.1:18549:8545"
+    environment:
+      OP_PROPOSER_L1_ETH_RPC: "http://l1:8545"
+      OP_PROPOSER_SUPERROOT_RPCS: "http://op-node:8547"
+      OP_PROPOSER_GAME_FACTORY_ADDRESS: "${DEVNET_GAME_FACTORY_ADDR:-}"
+      OP_PROPOSER_GAME_TYPE: "5"
+      OP_PROPOSER_PRIVATE_KEY: "${DEVNET_PROPOSER_KEY:-}"
+      OP_PROPOSER_PROPOSAL_INTERVAL: "30s"
+      OP_PROPOSER_ALLOW_NON_FINALIZED: "true"
+      OP_PROPOSER_RPC_PORT: "8545"
+    command:
+      - "op-proposer"
+      - "--log.level=info"
+      - "--log.format=json"
