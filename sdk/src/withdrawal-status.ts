@@ -1,1 +1,286 @@
-LyoqCiAqIFdpdGhkcmF3YWwgbGlmZWN5Y2xlIHR5cGVzIGZvciBldm0tbGF5ZXIgKEwyIHRvIEwxKS4KICoKICogVHlwZXMgYW5kIGRlc2NyaXB0aXZlIG1ldGFkYXRhIG9ubHk6IHRoaXMgbW9kdWxlIHBlcmZvcm1zIG5vIGNoYWluCiAqIHJlYWRzIGFuZCBzZW5kcyBubyB0cmFuc2FjdGlvbnMuIEEgd2l0aGRyYXdhbCdzIHN0YXR1cyBtdXN0IGJlIHJlYWQKICogZnJvbSBjaGFpbiBzdGF0ZSAoZm9yIGV4YW1wbGUgdmlhIHZpZW0ncyBgZ2V0V2l0aGRyYXdhbFN0YXR1c2AgaW4KICogYHZpZW0vb3Atc3RhY2tgLCB3aG9zZSByZXR1cm4gdmFsdWVzIHRoZXNlIHN0cmluZ3MgbWlycm9yIGV4YWN0bHkpLAogKiBuZXZlciBkZXJpdmVkIGZyb20gYSBoYXJkLWNvZGVkIGNvdW50ZG93biBmcm9tIGluaXRpYXRpb24uIERpc3B1dGVkCiAqIHByb3Bvc2FscyBjYW4gZXh0ZW5kIHRoZSB3YWl0IGJleW9uZCB0aGUgY29uZmlndXJlZCBjaGFsbGVuZ2UKICogcGVyaW9kLCBzbyBvbmx5IGNoYWluIHN0YXRlIGtub3dzIHdoZW4gcHJvdmluZyBvciBmaW5hbGl6aW5nIGlzCiAqIGFjdHVhbGx5IHBvc3NpYmxlLgogKgogKiBUaGUgcHJvdmUgYW5kIGZpbmFsaXplIHN0ZXBzIGFyZSB0cmFuc2FjdGlvbnMgb24gTGF5ZXIgMQogKiAoRXRoZXJldW0gU2Vwb2xpYSBpbiB0aGUgdGVzdG5ldCBwaGFzZSkgYW5kIG5lZWQgTDEgRVRIIGZvciBnYXMuCiAqIEEgdXNlciBob2xkaW5nIG9ubHkgTDIgZnVuZHMgY2Fubm90IGNvbXBsZXRlIHRoZW0sIHNvIGNhbGxlcnMKICogc2hvdWxkIHN1cmZhY2UgdGhhdCByZXF1aXJlbWVudCBiZWZvcmUgYSB3aXRoZHJhd2FsIGlzIGluaXRpYXRlZC4KICoKICogTm90aGluZyBpcyBkZXBsb3llZCB5ZXQ7IHRoZSBjaGFpbi1yZWFkaW5nIGhlbHBlcnMgdGhhdCBwcm9kdWNlCiAqIHRoZXNlIHN0YXR1c2VzIGFyZSBwbGFubmVkIGZvciBQaGFzZSA0LgogKi8KCi8qKgogKiBUaGUgZml2ZSB3aXRoZHJhd2FsIHN0YXRlcywgbWlycm9yaW5nIHZpZW0ncyBgZ2V0V2l0aGRyYXdhbFN0YXR1c2AKICogcmV0dXJuIHZhbHVlcyBzbyBTREssIGJyaWRnZSBVSSBhbmQgZG9jcyBzaGFyZSBvbmUgdm9jYWJ1bGFyeS4KICogTm90ZSB0aGUgYGZpbmFsaXplYCBzcGVsbGluZyBtYXRjaGVzIHZpZW0gZXhhY3RseS4KICovCmV4cG9ydCB0eXBlIFdpdGhkcmF3YWxTdGF0dXMgPQogIHwgIndhaXRpbmctdG8tcHJvdmUiCiAgfCAicmVhZHktdG8tcHJvdmUiCiAgfCAid2FpdGluZy10by1maW5hbGl6ZSIKICB8ICJyZWFkeS10by1maW5hbGl6ZSIKICB8ICJmaW5hbGl6ZWQiOwoKLyoqIEFsbCB3aXRoZHJhd2FsIHN0YXR1c2VzIGluIGxpZmVjeWNsZSBvcmRlci4gKi8KZXhwb3J0IGNvbnN0IFdJVEhEUkFXQUxfU1RBVFVTRVM6IHJlYWRvbmx5IFdpdGhkcmF3YWxTdGF0dXNbXSA9IFsKICAid2FpdGluZy10by1wcm92ZSIsCiAgInJlYWR5LXRvLXByb3ZlIiwKICAid2FpdGluZy10by1maW5hbGl6ZSIsCiAgInJlYWR5LXRvLWZpbmFsaXplIiwKICAiZmluYWxpemVkIiwKXTsKCi8qKiBUaGUgdXNlciBhY3Rpb24gYSBzdGF0dXMgaXMgd2FpdGluZyBvbiwgaWYgYW55LiAqLwpleHBvcnQgdHlwZSBXaXRoZHJhd2FsQWN0aW9uID0gInByb3ZlIiB8ICJmaW5hbGl6ZSI7CgovKiogV2hpY2ggY2hhaW4gdGhlIG5leHQgYWN0aW9uIGlzIHN1Ym1pdHRlZCBvbiwgaWYgYW55LiAqLwpleHBvcnQgdHlwZSBXaXRoZHJhd2FsQWN0aW9uQ2hhaW4gPSAiTDEiIHwgIkwyIjsKCmV4cG9ydCBpbnRlcmZhY2UgV2l0aGRyYXdhbFN0YWdlSW5mbyB7CiAgLyoqIFRoZSBzdGF0dXMgdGhpcyBlbnRyeSBkZXNjcmliZXMuICovCiAgc3RhdHVzOiBXaXRoZHJhd2FsU3RhdHVzOwogIC8qKiBTaG9ydCBodW1hbi1yZWFkYWJsZSBsYWJlbCBmb3IgVUkgdGltZWxpbmVzLiAqLwogIGxhYmVsOiBzdHJpbmc7CiAgLyoqIFdoYXQgaGFwcGVucyBuZXh0LCBpbiBwbGFpbiBsYW5ndWFnZS4gKi8KICBkZXNjcmlwdGlvbjogc3RyaW5nOwogIC8qKiBUaGUgYWN0aW9uIHRoZSB1c2VyIGNhbiB0YWtlIG5vdywgb3IgbnVsbCB3aGlsZSB3YWl0aW5nL2RvbmUuICovCiAgbmV4dEFjdGlvbjogV2l0aGRyYXdhbEFjdGlvbiB8IG51bGw7CiAgLyoqIENoYWluIHRoZSBuZXh0IGFjdGlvbiBpcyBzdWJtaXR0ZWQgb24sIG9yIG51bGwgaWYgbm9uZS4gKi8KICBuZXh0QWN0aW9uQ2hhaW46IFdpdGhkcmF3YWxBY3Rpb25DaGFpbiB8IG51bGw7CiAgLyoqIFRydWUgd2hlbiBwcm9ncmVzcyBuZWVkcyBhIHRyYW5zYWN0aW9uIGZyb20gdGhlIHVzZXIgbm93LiAqLwogIHVzZXJBY3Rpb25OZWVkZWQ6IGJvb2xlYW47CiAgLyoqIFRydWUgb25jZSB0aGUgd2l0aGRyYXdhbCBpcyBjb21wbGV0ZSBhbmQgbm90aGluZyByZW1haW5zLiAqLwogIGlzVGVybWluYWw6IGJvb2xlYW47Cn0KCi8qKgogKiBEZXNjcmlwdGl2ZSBtZXRhZGF0YSBmb3IgZWFjaCB3aXRoZHJhd2FsIHN0YWdlLiBXb3JkaW5nIGlzIGdlbmVyaWMKICogb24gcHVycG9zZTogaXQgc3RhdGVzIG5vIGR1cmF0aW9ucywgYmVjYXVzZSBwcm92ZS1yZWFkaW5lc3MgZGVwZW5kcwogKiBvbiB0aGUgcHJvcG9zZXIgYW5kIHRoZSBmaW5hbGl6YXRpb24gd2FpdCBvbiB0aGUgY29uZmlndXJlZAogKiBjaGFsbGVuZ2UgcGVyaW9kIGFuZCBhbnkgZGlzcHV0ZSwgYWxsIHJlYWQgZnJvbSBjaGFpbiBzdGF0ZS4KICovCmV4cG9ydCBjb25zdCBXSVRIRFJBV0FMX1NUQUdFX0lORk86IFJlY29yZDxXaXRoZHJhd2FsU3RhdHVzLCBXaXRoZHJhd2FsU3RhZ2VJbmZvPiA9IHsKICAid2FpdGluZy10by1wcm92ZSI6IHsKICAgIHN0YXR1czogIndhaXRpbmctdG8tcHJvdmUiLAogICAgbGFiZWw6ICJXYWl0aW5nIHRvIHByb3ZlIiwKICAgIGRlc2NyaXB0aW9uOgogICAgICAiVGhlIHdpdGhkcmF3YWwgaXMgaW5pdGlhdGVkIG9uIEwyLiBXYWl0IGZvciBhIHN0YXRlIHByb3Bvc2FsIGNvdmVyaW5nIGl0IHRvIGJlIHBvc3RlZCB0byBMMSBiZWZvcmUgaXQgY2FuIGJlIHByb3Zlbi4iLAogICAgbmV4dEFjdGlvbjogbnVsbCwKICAgIG5leHRBY3Rpb25DaGFpbjogbnVsbCwKICAgIHVzZXJBY3Rpb25OZWVkZWQ6IGZhbHNlLAogICAgaXNUZXJtaW5hbDogZmFsc2UsCiAgfSwKICAicmVhZHktdG8tcHJvdmUiOiB7CiAgICBzdGF0dXM6ICJyZWFkeS10by1wcm92ZSIsCiAgICBsYWJlbDogIlJlYWR5IHRvIHByb3ZlIiwKICAgIGRlc2NyaXB0aW9uOgogICAgICAiQSBzdGF0ZSBwcm9wb3NhbCBjb3ZlcmluZyB0aGUgd2l0aGRyYXdhbCBpcyBhdmFpbGFibGUuIFByb3ZlIHRoZSB3aXRoZHJhd2FsIG9uIEwxOyB0aGUgY2hhbGxlbmdlIHBlcmlvZCBydW5zIGZyb20gcHJvdmluZywgc28gcHJvdmUgYXMgc29vbiBhcyB0aGlzIHN0YWdlIGlzIHJlYWNoZWQuIFByb3ZpbmcgbmVlZHMgTDEgRVRIIGZvciBnYXMuIiwKICAgIG5leHRBY3Rpb246ICJwcm92ZSIsCiAgICBuZXh0QWN0aW9uQ2hhaW46ICJMMSIsCiAgICB1c2VyQWN0aW9uTmVlZGVkOiB0cnVlLAogICAgaXNUZXJtaW5hbDogZmFsc2UsCiAgfSwKICAid2FpdGluZy10by1maW5hbGl6ZSI6IHsKICAgIHN0YXR1czogIndhaXRpbmctdG8tZmluYWxpemUiLAogICAgbGFiZWw6ICJXYWl0aW5nIHRvIGZpbmFsaXplIiwKICAgIGRlc2NyaXB0aW9uOgogICAgICAiVGhlIHdpdGhkcmF3YWwgaXMgcHJvdmVuIG9uIEwxLiBXYWl0IGZvciB0aGUgY2hhbGxlbmdlIHBlcmlvZCB0byBlbGFwc2U7IGEgZGlzcHV0ZWQgcHJvcG9zYWwgY2FuIGV4dGVuZCB0aGlzIHdhaXQsIHNvIHJlYWRpbmVzcyBtdXN0IGJlIHJlYWQgZnJvbSBjaGFpbiBzdGF0ZS4iLAogICAgbmV4dEFjdGlvbjogbnVsbCwKICAgIG5leHRBY3Rpb25DaGFpbjogbnVsbCwKICAgIHVzZXJBY3Rpb25OZWVkZWQ6IGZhbHNlLAogICAgaXNUZXJtaW5hbDogZmFsc2UsCiAgfSwKICAicmVhZHktdG8tZmluYWxpemUiOiB7CiAgICBzdGF0dXM6ICJyZWFkeS10by1maW5hbGl6ZSIsCiAgICBsYWJlbDogIlJlYWR5IHRvIGZpbmFsaXplIiwKICAgIGRlc2NyaXB0aW9uOgogICAgICAiVGhlIGNoYWxsZW5nZSBwZXJpb2QgaGFzIGVsYXBzZWQuIEZpbmFsaXplIHRoZSB3aXRoZHJhd2FsIG9uIEwxIHRvIHJlbGVhc2UgdGhlIGZ1bmRzIHRoZXJlLiBGaW5hbGl6aW5nIG5lZWRzIEwxIEVUSCBmb3IgZ2FzLiIsCiAgICBuZXh0QWN0aW9uOiAiZmluYWxpemUiLAogICAgbmV4dEFjdGlvbkNoYWluOiAiTDEiLAogICAgdXNlckFjdGlvbk5lZWRlZDogdHJ1ZSwKICAgIGlzVGVybWluYWw6IGZhbHNlLAogIH0sCiAgZmluYWxpemVkOiB7CiAgICBzdGF0dXM6ICJmaW5hbGl6ZWQiLAogICAgbGFiZWw6ICJGaW5hbGl6ZWQiLAogICAgZGVzY3JpcHRpb246CiAgICAgICJUaGUgd2l0aGRyYXdhbCBpcyBmaW5hbGl6ZWQgb24gTDEgYW5kIHRoZSBmdW5kcyBhcmUgYXZhaWxhYmxlIHRoZXJlLiBOb3RoaW5nIGZ1cnRoZXIgaXMgcmVxdWlyZWQuIiwKICAgIG5leHRBY3Rpb246IG51bGwsCiAgICBuZXh0QWN0aW9uQ2hhaW46IG51bGwsCiAgICB1c2VyQWN0aW9uTmVlZGVkOiBmYWxzZSwKICAgIGlzVGVybWluYWw6IHRydWUsCiAgfSwKfTsKCi8qKiBUcnVlIHdoZW4gdGhlIHZhbHVlIGlzIG9uZSBvZiB0aGUgZml2ZSB3aXRoZHJhd2FsIHN0YXR1c2VzLiAqLwpleHBvcnQgZnVuY3Rpb24gaXNXaXRoZHJhd2FsU3RhdHVzKHZhbHVlOiB1bmtub3duKTogdmFsdWUgaXMgV2l0aGRyYXdhbFN0YXR1cyB7CiAgcmV0dXJuICgKICAgIHR5cGVvZiB2YWx1ZSA9PT0gInN0cmluZyIgJiYKICAgIChXSVRIRFJBV0FMX1NUQVRVU0VTIGFzIHJlYWRvbmx5IHN0cmluZ1tdKS5pbmNsdWRlcyh2YWx1ZSkKICApOwp9CgovKiogRGVzY3JpcHRpdmUgbWV0YWRhdGEgZm9yIGEgd2l0aGRyYXdhbCBzdGF0dXMuICovCmV4cG9ydCBmdW5jdGlvbiB3aXRoZHJhd2FsU3RhZ2VJbmZvKHN0YXR1czogV2l0aGRyYXdhbFN0YXR1cyk6IFdpdGhkcmF3YWxTdGFnZUluZm8gewogIHJldHVybiBXSVRIRFJBV0FMX1NUQUdFX0lORk9bc3RhdHVzXTsKfQoKLyoqIFRydWUgd2hlbiB0aGUgdXNlciBjYW4gYWN0IG5vdyAocHJvdmUgb3IgZmluYWxpemUgb24gTDEpLiAqLwpleHBvcnQgZnVuY3Rpb24gaXNBY3Rpb25hYmxlKHN0YXR1czogV2l0aGRyYXdhbFN0YXR1cyk6IGJvb2xlYW4gewogIHJldHVybiBXSVRIRFJBV0FMX1NUQUdFX0lORk9bc3RhdHVzXS51c2VyQWN0aW9uTmVlZGVkOwp9CgovKioKICogVGhlIGFjdGlvbiB0aGUgdXNlciBzaG91bGQgdGFrZSBuZXh0LCBvciBudWxsIHdoaWxlIHdhaXRpbmcgZm9yCiAqIGNoYWluIHN0YXRlIHRvIGFkdmFuY2Ugb3Igb25jZSBmaW5hbGl6ZWQuCiAqLwpleHBvcnQgZnVuY3Rpb24gbmV4dEFjdGlvbihzdGF0dXM6IFdpdGhkcmF3YWxTdGF0dXMpOiBXaXRoZHJhd2FsQWN0aW9uIHwgbnVsbCB7CiAgcmV0dXJuIFdJVEhEUkFXQUxfU1RBR0VfSU5GT1tzdGF0dXNdLm5leHRBY3Rpb247Cn0KCi8qKiBUcnVlIG9uY2UgdGhlIHdpdGhkcmF3YWwgaXMgZmluYWxpemVkIGFuZCBjb21wbGV0ZS4gKi8KZXhwb3J0IGZ1bmN0aW9uIGlzRmluYWxpemVkKHN0YXR1czogV2l0aGRyYXdhbFN0YXR1cyk6IGJvb2xlYW4gewogIHJldHVybiBXSVRIRFJBV0FMX1NUQUdFX0lORk9bc3RhdHVzXS5pc1Rlcm1pbmFsOwp9Cg==
+/**
+ * Withdrawal lifecycle types for evm-layer (L2 to L1).
+ *
+ * Types and descriptive metadata only: this module performs no chain
+ * reads and sends no transactions. A withdrawal's status must be read
+ * from chain state (for example via viem's `getWithdrawalStatus` in
+ * `viem/op-stack`, whose return values these strings mirror exactly),
+ * never derived from a hard-coded countdown from initiation. Disputed
+ * proposals can extend the wait beyond the configured challenge
+ * period, so only chain state knows when proving or finalizing is
+ * actually possible.
+ *
+ * The prove and finalize steps are transactions on Layer 1
+ * (Ethereum Sepolia in the testnet phase) and need L1 ETH for gas.
+ * A user holding only L2 funds cannot complete them, so callers
+ * should surface that requirement before a withdrawal is initiated.
+ *
+ * Nothing is deployed yet; the chain-reading helpers that produce
+ * these statuses are planned for Phase 4.
+ */
+
+/**
+ * The five withdrawal states, mirroring viem's `getWithdrawalStatus`
+ * return values so SDK, bridge UI and docs share one vocabulary.
+ * Note the `finalize` spelling matches viem exactly.
+ */
+export type WithdrawalStatus =
+  | "waiting-to-prove"
+  | "ready-to-prove"
+  | "waiting-to-finalize"
+  | "ready-to-finalize"
+  | "finalized";
+
+/** All withdrawal statuses in lifecycle order. */
+export const WITHDRAWAL_STATUSES: readonly WithdrawalStatus[] = [
+  "waiting-to-prove",
+  "ready-to-prove",
+  "waiting-to-finalize",
+  "ready-to-finalize",
+  "finalized",
+];
+
+/** The user action a status is waiting on, if any. */
+export type WithdrawalAction = "prove" | "finalize";
+
+/** Which chain the next action is submitted on, if any. */
+export type WithdrawalActionChain = "L1" | "L2";
+
+export interface WithdrawalStageInfo {
+  /** The status this entry describes. */
+  status: WithdrawalStatus;
+  /** Short human-readable label for UI timelines. */
+  label: string;
+  /** What happens next, in plain language. */
+  description: string;
+  /** The action the user can take now, or null while waiting/done. */
+  nextAction: WithdrawalAction | null;
+  /** Chain the next action is submitted on, or null if none. */
+  nextActionChain: WithdrawalActionChain | null;
+  /** True when progress needs a transaction from the user now. */
+  userActionNeeded: boolean;
+  /** True once the withdrawal is complete and nothing remains. */
+  isTerminal: boolean;
+}
+
+/**
+ * Descriptive metadata for each withdrawal stage. Wording is generic
+ * on purpose: it states no durations, because prove-readiness depends
+ * on the proposer and the finalization wait on the configured
+ * challenge period and any dispute, all read from chain state.
+ */
+export const WITHDRAWAL_STAGE_INFO: Record<WithdrawalStatus, WithdrawalStageInfo> = {
+  "waiting-to-prove": {
+    status: "waiting-to-prove",
+    label: "Waiting to prove",
+    description:
+      "The withdrawal is initiated on L2. Wait for a state proposal covering it to be posted to L1 before it can be proven.",
+    nextAction: null,
+    nextActionChain: null,
+    userActionNeeded: false,
+    isTerminal: false,
+  },
+  "ready-to-prove": {
+    status: "ready-to-prove",
+    label: "Ready to prove",
+    description:
+      "A state proposal covering the withdrawal is available. Prove the withdrawal on L1; the challenge period runs from proving, so prove as soon as this stage is reached. Proving needs L1 ETH for gas.",
+    nextAction: "prove",
+    nextActionChain: "L1",
+    userActionNeeded: true,
+    isTerminal: false,
+  },
+  "waiting-to-finalize": {
+    status: "waiting-to-finalize",
+    label: "Waiting to finalize",
+    description:
+      "The withdrawal is proven on L1. Wait for the challenge period to elapse; a disputed proposal can extend this wait, so readiness must be read from chain state.",
+    nextAction: null,
+    nextActionChain: null,
+    userActionNeeded: false,
+    isTerminal: false,
+  },
+  "ready-to-finalize": {
+    status: "ready-to-finalize",
+    label: "Ready to finalize",
+    description:
+      "The challenge period has elapsed. Finalize the withdrawal on L1 to release the funds there. Finalizing needs L1 ETH for gas.",
+    nextAction: "finalize",
+    nextActionChain: "L1",
+    userActionNeeded: true,
+    isTerminal: false,
+  },
+  finalized: {
+    status: "finalized",
+    label: "Finalized",
+    description:
+      "The withdrawal is finalized on L1 and the funds are available there. Nothing further is required.",
+    nextAction: null,
+    nextActionChain: null,
+    userActionNeeded: false,
+    isTerminal: true,
+  },
+};
+
+/** True when the value is one of the five withdrawal statuses. */
+export function isWithdrawalStatus(value: unknown): value is WithdrawalStatus {
+  return (
+    typeof value === "string" &&
+    (WITHDRAWAL_STATUSES as readonly string[]).includes(value)
+  );
+}
+
+/** Descriptive metadata for a withdrawal status. */
+export function withdrawalStageInfo(status: WithdrawalStatus): WithdrawalStageInfo {
+  return WITHDRAWAL_STAGE_INFO[status];
+}
+
+/** True when the user can act now (prove or finalize on L1). */
+export function isActionable(status: WithdrawalStatus): boolean {
+  return WITHDRAWAL_STAGE_INFO[status].userActionNeeded;
+}
+
+/**
+ * The action the user should take next, or null while waiting for
+ * chain state to advance or once finalized.
+ */
+export function nextAction(status: WithdrawalStatus): WithdrawalAction | null {
+  return WITHDRAWAL_STAGE_INFO[status].nextAction;
+}
+
+/** True once the withdrawal is finalized and complete. */
+export function isFinalized(status: WithdrawalStatus): boolean {
+  return WITHDRAWAL_STAGE_INFO[status].isTerminal;
+}
+
+/**
+ * How a withdrawal's status changed between two reads.
+ *
+ * - `progress`: moved forward, but not yet finalized.
+ * - `completed`: this transition reached `finalized`.
+ * - `unchanged`: same status as the previous read (including staying
+ *   `finalized`; `completed` is reserved for the transition into it,
+ *   so a poller can announce completion exactly once).
+ * - `regression`: moved backwards. Withdrawal status is not monotonic:
+ *   a proof can stop counting, for example when the dispute game it
+ *   was proven against is invalidated or an upgrade changes which
+ *   games the portal accepts, returning the withdrawal to
+ *   `ready-to-prove`. Callers must surface this, never hide it or
+ *   present it as an error.
+ */
+export type WithdrawalTransitionKind =
+  | "progress"
+  | "completed"
+  | "unchanged"
+  | "regression";
+
+export interface WithdrawalTransitionNote {
+  /** Branch on this for styling/alerting; do not parse `message`. */
+  kind: WithdrawalTransitionKind;
+  previous: WithdrawalStatus;
+  current: WithdrawalStatus;
+  /** User-facing explanation of the change, stating no durations. */
+  message: string;
+  /**
+   * True when the earlier proof no longer counts and the withdrawal
+   * must be proven again on L1 (the challenge period then restarts
+   * from the new proof). Lets a UI keep the invalidated proof visible
+   * in the step history instead of silently rewinding the timeline.
+   */
+  proofInvalidated: boolean;
+  /** True when the current status needs a transaction from the user. */
+  userActionNeeded: boolean;
+}
+
+const STATUS_ORDER: Record<WithdrawalStatus, number> = Object.fromEntries(
+  WITHDRAWAL_STATUSES.map((status, index) => [status, index]),
+) as Record<WithdrawalStatus, number>;
+
+/**
+ * Explain the change between two status reads of the same withdrawal.
+ *
+ * Pure and descriptive only: it performs no chain reads, and both
+ * statuses must come from chain state (see the module note). It
+ * states no durations, because proof maturity and dispute game
+ * finality delays are read onchain and can change mid-withdrawal.
+ * Skipped stages between polls (for example `waiting-to-prove`
+ * straight to `waiting-to-finalize`) count as ordinary progress.
+ */
+export function statusTransitionNote(
+  previous: WithdrawalStatus,
+  current: WithdrawalStatus,
+): WithdrawalTransitionNote {
+  const base = {
+    previous,
+    current,
+    proofInvalidated: false,
+    userActionNeeded: isActionable(current),
+  };
+  const previousLabel = WITHDRAWAL_STAGE_INFO[previous].label;
+  const currentInfo = WITHDRAWAL_STAGE_INFO[current];
+
+  if (previous === current) {
+    return {
+      ...base,
+      kind: "unchanged",
+      message: `No change: still ${currentInfo.label.toLowerCase()}. ${currentInfo.description}`,
+    };
+  }
+
+  if (current === "finalized") {
+    return {
+      ...base,
+      kind: "completed",
+      message:
+        "Withdrawal finalized on L1. The funds are available there and nothing further is required.",
+    };
+  }
+
+  if (STATUS_ORDER[current] > STATUS_ORDER[previous]) {
+    return {
+      ...base,
+      kind: "progress",
+      message: `Progress: ${previousLabel.toLowerCase()} to ${currentInfo.label.toLowerCase()}. ${currentInfo.description}`,
+    };
+  }
+
+  // Backwards from here. A finalized withdrawal cannot regress on
+  // chain, so that observation means a stale or mismatched read.
+  if (previous === "finalized") {
+    return {
+      ...base,
+      kind: "regression",
+      message:
+        "This withdrawal was previously read as finalized, which cannot be undone on L1. Refresh the status and check you are viewing the same withdrawal before taking any action.",
+    };
+  }
+
+  const wasProven =
+    previous === "waiting-to-finalize" || previous === "ready-to-finalize";
+
+  if (wasProven && current === "ready-to-prove") {
+    return {
+      ...base,
+      kind: "regression",
+      proofInvalidated: true,
+      message:
+        "The earlier proof no longer counts, so this withdrawal must be proven again on L1. This can happen if the dispute game it was proven against is invalidated or an upgrade changes which games are accepted. Your funds are safe and the withdrawal has not been lost, but the challenge period restarts from the new proof, and proving again needs L1 ETH for gas. Prove as soon as you can.",
+    };
+  }
+
+  if (wasProven && current === "waiting-to-prove") {
+    return {
+      ...base,
+      kind: "regression",
+      proofInvalidated: true,
+      message:
+        "The earlier proof no longer counts, and no state proposal covering this withdrawal is currently available to prove against. Your funds are safe and the withdrawal has not been lost. Wait for a covering proposal, then prove again on L1; the challenge period restarts from the new proof, and proving again needs L1 ETH for gas.",
+    };
+  }
+
+  return {
+    ...base,
+    kind: "regression",
+    message: `This withdrawal has moved back from ${previousLabel.toLowerCase()} to ${currentInfo.label.toLowerCase()}. The withdrawal itself has not been lost; follow the current stage. ${currentInfo.description}`,
+  };
+}
