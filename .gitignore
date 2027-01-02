@@ -19,6 +19,11 @@ target/
 data/
 *.log
 
+# Local devnet state: generated throwaway keys, Engine API JWT,
+# genesis/rollup config and chain data from scripts/devnet.sh.
+# Generated keys must never be committed, even throwaway devnet ones.
+.devnet/
+
 # Editors and OS
 .vscode/
 .idea/
